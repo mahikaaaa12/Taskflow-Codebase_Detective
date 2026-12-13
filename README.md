@@ -50,10 +50,12 @@ The seed script creates the following dummy accounts:
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@taskflow.local | Admin123! |
-| Member | member@taskflow.local | Member123! |
+| Member 1 | member1@taskflow.local | Member123! |
 | Member | member2@taskflow.local | Member123! |
 
 These are training-only credentials. Do not reuse them elsewhere.
+
+`npm run seed` is restricted to a local MongoDB instance and the `taskflow_training` database; it refuses production or remote database URIs. It synchronizes the name, email, role, and configured demo password for the three accounts above, and the name, description, owner, and membership of the two demo projects. Passwords are bcrypt-hashed and are only re-hashed when the configured demo password no longer matches. Demo project IDs are retained across runs. Other user and project records are not synchronized or removed. Seeded demo project fields will be restored to the values in `server/src/seed.js` on each run.
 
 ## Available functionality
 - Register and log in

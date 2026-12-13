@@ -1,7 +1,10 @@
 import { Router } from "express";
-import { login, register } from "../controllers/authController.js";
+import { login, register, getCurrentUser } from "../controllers/authController.js";
+import { protect } from "../middleware/auth.js";
+import { asyncHandler } from "../middleware/errors.js";
 
 const router = Router();
-router.post("/register", register);
-router.post("/login", login);
+router.get("/me", protect, asyncHandler(getCurrentUser));
+router.post("/register", asyncHandler(register));
+router.post("/login", asyncHandler(login));
 export default router;
